@@ -11,7 +11,7 @@ const str = (v: unknown, max: number): string => (typeof v === "string" ? v.trim
 
 /** Convierte cualquier valor desconocido en un Gift válido, o null si no sirve. */
 export function sanitizeGift(raw: unknown): Gift | null {
-  if (typeof raw !== "object' || raw === null) return null;
+  if (typeof raw !== "object" || raw === null) return null;
   const r = raw as Record<string, unknown>;
   const name = str(r.name, 100);
   if (!name) return null;
