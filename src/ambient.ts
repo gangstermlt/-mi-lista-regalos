@@ -13,7 +13,7 @@ export function initAmbient(): void {
       p.style.setProperty("--left", `${rnd(0, 100)}%`);
       p.style.setProperty("--size", `${rnd(2, 6)}px`);
       p.style.setProperty("--duration", `${rnd(12, 29)}s`);
-      p.style.setProperty("--delay", `-${rnd(0, 28)}s`);
+      p.style.setProperty("--delay", `${-rnd(0, 28)}s`);
       p.style.setProperty("--alpha", rnd(0.22, 0.72).toFixed(2));
       p.style.setProperty("--sway", `${rnd(-75, 75)}px`);
       layer.append(p);
@@ -25,7 +25,7 @@ export function initAmbient(): void {
       p.style.setProperty("--petal-w", `${rnd(5, 10)}px`);
       p.style.setProperty("--petal-h", `${rnd(9, 17)}px`);
       p.style.setProperty("--petal-time", `${rnd(18, 36)}s`);
-      p.style.setProperty("--petal-delay", `-${rnd(0, 30)}s`);
+      p.style.setProperty("--petal-delay", `${-rnd(0, 30)}s`);
       p.style.setProperty("--petal-alpha", rnd(0.35, 0.75).toFixed(2));
       p.style.setProperty("--petal-x", `${rnd(-70, 70)}px`);
       layer.append(p);
