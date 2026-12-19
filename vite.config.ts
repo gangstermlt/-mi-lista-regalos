@@ -1,6 +1,1 @@
-import { defineConfig } from "vite";
-
-// Ruta del repositorio en GitHub Pages: https://gangstermlt.github.io/-mi-lista-regalos/
-export default defineConfig({
-  base: "/-mi-lista-regalos/",
-});
+The requested file reference is not currently visible. Use files.search or files.list to rediscover the file, then retry with a returned ref_id or file_id.
