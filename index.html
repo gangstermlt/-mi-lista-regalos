@@ -1,0 +1,167 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#09090c">
+  <meta name="description" content="Mi refugio personal de deseos, ideas y regalos.">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <title>Mi Refugio · Lista de regalos</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90' fill='%23f06b77'%3E✦%3C/text%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;1,500&display=swap">
+</head>
+<body>
+  <div class="scene" aria-hidden="true">
+    <div class="cloud one"></div><div class="cloud two"></div><div class="stars"></div>
+    <div class="ambient-particles"></div>
+  </div>
+
+  <header class="topbar">
+    <div class="brand"><span class="brand-mark">✦</span> MI REFUGIO</div>
+    <nav class="main-nav" aria-label="Secciones">
+      <button type="button" class="nav-link active" data-view="inicio">Inicio</button>
+      <button type="button" class="nav-link" data-view="catalogo">Mi lista</button>
+      <button type="button" class="nav-link" data-view="favoritos">Favoritos</button>
+      <button type="button" class="nav-link" data-view="estadisticas">Resumen</button>
+    </nav>
+    <div class="top-actions">
+      <button type="button" class="icon-btn" id="sound-toggle" title="Activar ambiente sonoro" aria-label="Activar sonido">♫</button>
+      <button type="button" class="icon-btn" id="add-open" title="Añadir deseo" aria-label="Añadir deseo">＋</button>
+    </div>
+  </header>
+
+  <main>
+    <section id="view-inicio" class="view active-view">
+      <div class="hero-copy">
+        <p class="eyebrow">UN LUGAR PARA TUS PRÓXIMOS DESEOS</p>
+        <h1>Un pequeño<br><em>universo de cosas</em><br>por descubrir.</h1>
+        <p class="hero-text">Guarda aquello que te inspira, te ilusiona o que algún día quieres hacer tuyo. Este rincón es solo tuyo.</p>
+        <div class="hero-buttons">
+          <button type="button" class="primary-btn" data-go="catalogo">Explorar mi lista <span>↗</span></button>
+          <button type="button" class="text-btn" id="add-open-2">Añadir un deseo <span>＋</span></button>
+        </div>
+        <p class="hero-note"><span class="pulse-dot"></span>Un espacio para tus próximas pequeñas grandes ilusiones.</p>
+      </div>
+      <div class="home-bottom">
+        <div><span class="small-label">DESEOS GUARDADOS</span><strong id="home-count">0</strong></div>
+        <div><span class="small-label">FAVORITOS</span><strong id="home-favs">0</strong></div>
+        <p class="quote">“Hay cosas que empiezan siendo un deseo.”</p>
+      </div>
+    </section>
+
+    <section id="view-catalogo" class="view content-view">
+      <div class="section-heading">
+        <div>
+          <p class="eyebrow">TU COLECCIÓN PERSONAL</p>
+          <h2>Mi lista <em>de deseos</em></h2>
+          <p class="muted">Ideas, objetos y experiencias que quieres guardar. <span id="result-count" aria-live="polite"></span></p>
+        </div>
+        <button type="button" class="primary-btn" id="add-open-3">＋ Añadir deseo</button>
+      </div>
+      <div class="toolbar">
+        <label class="searchbox"><span aria-hidden="true">⌕</span><input id="search" type="search" placeholder="Buscar en tu lista…" aria-label="Buscar en tu lista"></label>
+        <select id="category-filter" aria-label="Filtrar por categoría"></select>
+        <select id="status-filter" aria-label="Filtrar por estado">
+          <option value="">Todos los estados</option>
+          <option value="pendiente">Pendientes</option>
+          <option value="comprado">Conseguidos</option>
+          <option value="descartado">Descartados</option>
+        </select>
+        <select id="priority-filter" aria-label="Filtrar por prioridad">
+          <option value="">Todas las prioridades</option>
+          <option value="alta">Alta</option>
+          <option value="media">Media</option>
+          <option value="baja">Baja</option>
+        </select>
+        <select id="sort" aria-label="Ordenar">
+          <option value="recientes">Más recientes</option>
+          <option value="antiguos">Más antiguos</option>
+          <option value="prioridad">Por prioridad</option>
+          <option value="precio-asc">Precio: menor a mayor</option>
+          <option value="precio-desc">Precio: mayor a menor</option>
+          <option value="nombre">Nombre (A–Z)</option>
+        </select>
+      </div>
+      <div class="chips" id="category-chips"></div>
+      <div class="gift-grid" id="gift-grid"></div>
+      <div class="empty-state" id="empty-state" hidden>
+        <span aria-hidden="true">✧</span><h3 id="empty-title">Aún no hay deseos aquí</h3><p id="empty-text"></p>
+        <button type="button" class="primary-btn" id="empty-add">Añadir deseo</button>
+      </div>
+    </section>
+
+    <section id="view-favoritos" class="view content-view">
+      <div class="section-heading"><div>
+        <p class="eyebrow">LOS QUE MÁS TE ILUSIONAN</p>
+        <h2>Mis <em>favoritos</em></h2>
+        <p class="muted">Tus deseos más especiales, reunidos en un solo lugar.</p>
+      </div></div>
+      <div class="gift-grid" id="favorite-grid"></div>
+      <div class="empty-state" id="favorite-empty"><span aria-hidden="true">♡</span><h3>Tu rincón favorito está esperando</h3><p>Marca con un corazón los deseos que más te gustan.</p></div>
+    </section>
+
+    <section id="view-estadisticas" class="view content-view">
+      <div class="section-heading"><div>
+        <p class="eyebrow">UNA MIRADA A TUS OBJETIVOS</p>
+        <h2>Tu pequeño <em>resumen</em></h2>
+        <p class="muted">Un vistazo a todo lo que has ido guardando.</p>
+      </div></div>
+      <div class="stats-grid">
+        <article class="stat-card"><span>Deseos guardados</span><strong id="stat-total">0</strong><small>En toda tu colección</small></article>
+        <article class="stat-card"><span>Favoritos</span><strong id="stat-favs">0</strong><small>Los más especiales</small></article>
+        <article class="stat-card"><span>Conseguidos</span><strong id="stat-bought">0</strong><small>Deseos hechos realidad</small></article>
+        <article class="stat-card"><span>Presupuesto pendiente</span><strong id="stat-budget">0 €</strong><small>Suma de deseos pendientes</small></article>
+        <article class="stat-card"><span>Valor conseguido</span><strong id="stat-spent">0 €</strong><small>Suma de lo ya conseguido</small></article>
+      </div>
+      <div class="stats-note"><span aria-hidden="true">✦</span>Tu lista se guarda en este navegador. Exporta una copia de vez en cuando para conservar tus deseos si cambias de dispositivo.</div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <span>MI REFUGIO · LISTA PERSONAL</span>
+    <div class="footer-tools">
+      <button type="button" id="export-data">Exportar copia</button>
+      <label class="import-label">Importar copia<input id="import-data" type="file" accept="application/json,.json"></label>
+      <span>HECHO PARA SOÑAR DESPACIO ✦</span>
+    </div>
+    <div class="audio-dock">
+      <button type="button" id="audio-play" aria-label="Reproducir sonido">▶</button>
+      <small id="audio-state" aria-live="polite">Ambiente sonoro apagado</small>
+      <input id="volume" type="range" min="0" max="100" value="35" aria-label="Volumen">
+    </div>
+  </footer>
+
+  <div class="modal-backdrop" id="gift-modal" hidden>
+    <section class="modal" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+      <div class="modal-head">
+        <div><p class="eyebrow">AÑADE ALGO A TU UNIVERSO</p><h2 id="modal-title">Nuevo <em>deseo</em></h2></div>
+        <button type="button" class="close-btn" id="modal-close" aria-label="Cerrar">×</button>
+      </div>
+      <form id="gift-form">
+        <input type="hidden" id="gift-id">
+        <label>Nombre del deseo<input id="gift-name" required maxlength="100" placeholder="¿Qué te gustaría tener?"></label>
+        <div class="form-row">
+          <label>Categoría<select id="gift-category"></select></label>
+          <label>Precio aproximado (€)<input id="gift-price" type="number" min="0" step=".01" inputmode="decimal" placeholder="0"></label>
+        </div>
+        <label>Enlace de compra<input id="gift-url" type="url" placeholder="https://…"></label>
+        <label>Imagen (URL)<input id="gift-image" type="url" placeholder="https://…"></label>
+        <label>Descripción<textarea id="gift-description" rows="3" maxlength="600" placeholder="Detalles, modelo, color, por qué lo quieres…"></textarea></label>
+        <div class="form-row">
+          <label>Prioridad<select id="gift-priority"><option value="media">Media</option><option value="alta">Alta</option><option value="baja">Baja</option></select></label>
+          <label>Estado<select id="gift-status"><option value="pendiente">Pendiente</option><option value="comprado">Conseguido</option><option value="descartado">Descartado</option></select></label>
+        </div>
+        <div class="modal-actions">
+          <button type="button" class="text-btn" id="modal-cancel">Cancelar</button>
+          <button class="primary-btn" type="submit">Guardar deseo <span>↗</span></button>
+        </div>
+      </form>
+    </section>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+  <script type="module" src="/src/main.ts"></script>
+</body>
+</html>
