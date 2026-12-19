@@ -1,0 +1,1 @@
+Coloca aquí la imagen del paisaje con el nombre exacto: paisaje-rojo.jpg. La página utiliza esa ruta como fondo principal.
